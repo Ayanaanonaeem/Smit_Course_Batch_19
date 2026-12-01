@@ -1,0 +1,9 @@
+import { NextRequest } from "next/server";
+
+export async function GET(request:NextRequest) {
+    let query = request.nextUrl.searchParams.get("q")
+     return Response.json({
+        query:query
+     })
+    
+}
