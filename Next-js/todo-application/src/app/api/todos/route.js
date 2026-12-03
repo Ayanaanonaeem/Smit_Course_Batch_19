@@ -1,8 +1,10 @@
+import Todos from "@/app/todos/page"
+
 const todos=[
 {
   id:1,
   todo:"Task 1",
-  isCompleted:true
+  isCompleted:false
 },
 {
   id:2,
@@ -85,6 +87,34 @@ export async function POST(request) {
    return Response.json({
       data:todos,
       message:"Todo Added succesfully"
+   })
+
+}
+export async function PUT(request) {
+   const data=await request.json()
+   
+   
+   
+   const todoIndex=todos.findIndex((val)=>val.id===data.id)
+   
+   todos[todoIndex]=data
+   
+   return Response.json({
+      data:todos,
+      message:"Todo Updated succesfully"
+   })
+
+}
+export async function DELETE(request) {
+   const data=await request.json()
+   
+   const todoIndex=todos.findIndex((val)=>val.id===data.id)
+   
+   todos.splice(todoIndex,1)
+   
+   return Response.json({
+      data:todos,
+      message:"Todo Deleted succesfully"
    })
 
 }

@@ -39,8 +39,9 @@ const TodoForm = () => {
         <input
           type="text"
           placeholder="enter todo"
-          className="w-[310px] p-2"
+          className="w-[310px] p-2 border"
           name="todo"
+
         />
         <input
           type="submit"

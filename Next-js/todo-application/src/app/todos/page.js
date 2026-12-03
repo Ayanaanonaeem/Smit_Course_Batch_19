@@ -39,10 +39,11 @@
 import Link from "next/link";
 import React from "react";
 import TodoForm from "@/components/TodoForm";
+import TodoItem from "@/components/TodoItem";
 
 const Todos = async () => {
   let data = await fetch("http://localhost:3000/api/todos",{
-    cache:"no-store"
+    cache:"force-cache"
   });
   data = await data.json();
 
@@ -50,13 +51,7 @@ const Todos = async () => {
     <div className="flex flex-col items-center justify-center gap-2 h-[600px] w-full">
       <TodoForm/>
       {data.data.map((val) => (
-        <Link
-          className="border w-[400px] h-[50px] flex bg-pink-300 items-center justify-center "
-          href={`/todos/${val.id}`}
-          key={val.id}
-        >
-          {val.todo}
-        </Link>
+        <TodoItem key={val.id} val={val}/>
       ))}
     </div>
   );
