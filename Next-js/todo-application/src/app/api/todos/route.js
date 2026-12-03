@@ -22,45 +22,69 @@ const todos=[
 
 ]
 
+// export async function GET(request) {
+//     return Response.json({
+//        data:todos,
+//        message:"Todo fetched sucessfully"
+//     })
+// }
+// export async function POST(request) {
+// const data= await request.json()
+//  const obj={
+//     ...data,
+//     isCompleted:false,
+//     id:todos.length+1
+//  }
+// todos.push(obj)
+
+//     return Response.json({
+//        data:todos,
+//        message:"Todo added sucessfully"
+//     })
+// }
+// export async function PUT(request) {
+// const data= await request.json()
+//  const findIdx=todos.findIndex((val)=>val.id==data.id)
+//  todos[findIdx]=data
+
+
+//     return Response.json({
+//        data:todos,
+//        message:"Todo updated sucessfully"
+//     })
+// }
+// export async function DELETE(request) {
+// const data= await request.json()
+//  const findIdx=todos.findIndex((val)=>val.id==data.id)
+//  todos.splice(findIdx,1)
+
+
+//     return Response.json({
+//        data:todos,
+//        message:"Todo Deleted sucessfully"
+//     })
+// }
+
+
+
 export async function GET(request) {
-    return Response.json({
-       data:todos,
-       message:"Todo fetched sucessfully"
-    })
+   return Response.json({
+      data:todos,
+      message:"Todos Get succesfully"
+   })
+
 }
 export async function POST(request) {
-const data= await request.json()
- const obj={
-    ...data,
-    isCompleted:false,
-    id:todos.length+1
- }
-todos.push(obj)
+   const data=await request.json()
+   const obj={
+      ...data,
+      isCompleted:false,
+      id:todos.length+1
+   }
+   todos.push(obj)
+   return Response.json({
+      data:todos,
+      message:"Todo Added succesfully"
+   })
 
-    return Response.json({
-       data:todos,
-       message:"Todo added sucessfully"
-    })
-}
-export async function PUT(request) {
-const data= await request.json()
- const findIdx=todos.findIndex((val)=>val.id==data.id)
- todos[findIdx]=data
-
-
-    return Response.json({
-       data:todos,
-       message:"Todo updated sucessfully"
-    })
-}
-export async function DELETE(request) {
-const data= await request.json()
- const findIdx=todos.findIndex((val)=>val.id==data.id)
- todos.splice(findIdx,1)
-
-
-    return Response.json({
-       data:todos,
-       message:"Todo Deleted sucessfully"
-    })
 }
