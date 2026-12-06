@@ -14,4 +14,5 @@ div.insertbefore(para,div.childNodes[0])
 console.log("Hello how are you")
 console.log("Hello how are you")
 console.log("Hello how are You doing today")
+console.log("Hello how are You doing today")
 
