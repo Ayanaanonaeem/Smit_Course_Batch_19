@@ -15,24 +15,23 @@ export async function AddBlog(obj) {
     console.log(error);
   }
 }
-export async function UpdateTodo(obj) {
+// export async function UpdateTodo(obj) {
+//   try {
+//     await fetch("http://localhost:3000/api/todos", {
+//       method: "PUT",
+//       body: JSON.stringify(obj),
+//     });
+//     revalidatePath("/todos");
+//   } catch (error) {
+//     console.log(error);
+//   }
+// }
+export async function DeleteBlog(id) {
   try {
-    await fetch("http://localhost:3000/api/todos", {
-      method: "PUT",
-      body: JSON.stringify(obj),
-    });
-    revalidatePath("/todos");
-  } catch (error) {
-    console.log(error);
-  }
-}
-export async function DeleteTodo(obj) {
-  try {
-    await fetch("http://localhost:3000/api/todos", {
+    await fetch(`http://localhost:3000/api/blogs/${id}`, {
       method: "DELETE",
-      body: JSON.stringify({ id: obj.id }),
     });
-    revalidatePath("/todos");
+    revalidatePath("/blogs");
   } catch (error) {
     console.log(error);
   }
