@@ -36,3 +36,30 @@ export async function DeleteBlog(id) {
     console.log(error);
   }
 }
+export async function GetSingleBlog(id) {
+  try {
+    let res=await fetch(`http://localhost:3000/api/blogs/${id}`)
+    res=await res.json()
+    return res
+
+   
+  } catch (error) {
+    console.log(error);
+  }
+}
+export async function updateBlog(id,obj) {
+   try {
+      await fetch(`http://localhost:3000/api/blogs/${id}`,{
+      method:"PUT",
+      body:JSON.stringify(obj)
+
+    })
+    
+    revalidatePath("/blogs")
+
+   
+  } catch (error) {
+    console.log(error);
+  }
+}
+

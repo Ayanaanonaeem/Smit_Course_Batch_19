@@ -18,3 +18,23 @@ export async function DELETE(request, { params }) {
         msg:"blog deleted successfully"
     })
 }
+
+export async function PUT(request,{params}) {
+   const {id}=await params
+  const editedBlog = await request.json()
+  console.log(editedBlog,"edited blog");
+  
+  const updated=await BlogModal.updateOne(
+    {
+    _id : id
+  },{
+    ...editedBlog,
+  }
+)
+  console.log(editedBlog, "Blogs from mongodb");
+
+  return Response.json({
+    data: updated,
+    msg: "Blog Updated  succesfully",
+  });
+}
